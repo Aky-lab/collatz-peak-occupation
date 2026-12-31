@@ -1,0 +1,1722 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,xcolor,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{accent}{HTML}{8C361D}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,pdfauthor={Akram Younso (project director) and OpenAI Codex},pdftitle={High Excursions in Collatz Trajectories and Cycles}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}High excursions in Collatz trajectories}\fancyhead[R]{\small\color{ink}Collatz dynamics}\fancyfoot[L]{\small Preprint v1.0}\fancyfoot[R]{\thepage}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\sffamily\bfseries NUMBER THEORY \quad / \quad DISCRETE DYNAMICS}\par\medskip
+{\noindent\color{ink}\raggedright\huge\bfseries High Excursions in Collatz Trajectories and Cycles\par}
+\medskip\noindent Akram Younso \quad Project director and contact \quad \href{mailto:AkramYounso@protonmail.com}{\small AkramYounso@protonmail.com}\par
+\noindent{\small OpenAI Codex agents developed the mathematics and prepared the manuscript.}\par
+\noindent{\color{accent}\rule{\linewidth}{.65pt}}
+\begin{abstract}
+Among sufficiently long stretches of distinct odd Collatz states above a floor, more than one in twenty million exceed 5.8207 times the floor. The required length is the floor raised to the power 0.4999995. Using the curve-period irrationality theorem, this forces an ordinary peak greater than 17.4621 times the minimum in every positive cycle of sufficiently large minimum. The proof pairs differences of integer paths, counts integral lifts of cube directions and propagates simultaneous congruences across long blocks. The threshold is ineffective.
+\end{abstract}
+\section*{Height, frequency and period}
+
+Write \(y_{i+1}=(3y_i+1)/2^{v_2(3y_i+1)}\) for the odd map on
+positive odd integers. A date is a single application of this map.
+The ordinary map instead applies \(3x+1\) at an odd input and
+\(x/2\) at an even input. These clocks have different peaks.
+
+\textbf{Theorem 1 (segments).} For all sufficiently large real \(M\),
+consider \(k\) distinct consecutive odd states with minimum at
+least \(M\). In each row with \(k\ge M^b\), the fraction of these
+states strictly above \(FM\) exceeds the stated number of parts per
+million. The last column is a strict upper bound on the exponent
+in the counting argument if the conclusion fails, before a vanishing error.
+
+{\def\LTcaptype{none} % do not increment counter
+\small
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+\(F\) & \(b\) & Parts per million & Count exponent below \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+5.787 & 0.49999 & 41 & 0.49995583 \\
+5.800 & 0.49999 & 24 & 0.49997366 \\
+5.810 & 0.49999 & 11 & 0.49996203 \\
+5.815 & 0.49999 & 5 & 0.49995766 \\
+5.820 & 0.49999 & 0.4 & 0.49998618 \\
+5.820 & 0.4999995 & 0.65 & 0.49999762 \\
+5.8205 & 0.4999995 & 0.2 & 0.49999831 \\
+5.8207 & 0.4999995 & 0.05 & 0.49999937 \\
+\end{longtable}\normalsize
+}
+
+\textbf{Corollary 2 (cycles).} Using the irrationality exponent theorem
+of {[}4{]}, all eight conclusions hold in one least period for \(M=m\)
+the minimum of any sufficiently large positive cycle. In particular
+the largest odd state exceeds \(5.8207m\), and the largest ordinary
+state exceeds \(17.4621m\).
+
+Indeed if there are \(K\) odd phases and \(S\) total halvings, multiplying
+the odd equations gives
+\[
+ 0<S/K-\log_2 3=K^{-1}\sum_i\log_2(1+1/(3y_i))
+                   \le 1/(3m\ln 2).
+\]
+The curve-period field of {[}4{]} contains \(\ln b\) for \(b=2,3\).
+Use the smooth affine curve with coordinate ring
+\(\overline{\mathbb Q}[X,X^{-1}]\) and differential module free
+on \(dX\). The path of evaluations at \(b^t\) has algebraic endpoints
+and is smooth on every Laurent polynomial. Integrate \(X^{-1}dX\).
+The quotient of the two periods is irrational by unique factorization.
+Thus {[}4{]} gives a lower bound \(\gg K^{-2.000001}\) for the positive
+difference above, including unreduced fractions. As
+\(2.000001\cdot0.4999995<1\), this supplies the length threshold.
+Use \(3y+1\) after the largest odd state. The argument gives no effective
+cutoff and allows cycles making the required excursions.
+
+\textbf{Context and proof plan.} We build on Freund\textquotesingle s calendar and box
+recursion {[}1{]} and the integer-path method of orbit\_ledger {[}2{]}.
+The latter gives more than five parts per million above \(5.67m\)
+on the odd clock for large cycles. The segment exponent matters
+when comparing these statements. For example {[}2{]} uses \(0.49997\),
+whereas our largest threshold needs \(0.4999995\). Our changes
+are a second conditional pairing of differences, a weighted
+direction count retaining the number of integral lifts, and a
+simultaneous transfer through up to 5,320 dates. We include the
+integer-path proof so the only outside theorem for the segment
+bound is the finite-place Subspace Theorem {[}3{]}.
+
+The estimates are organized into five parts. Part A reads signed paths.
+Part B converts height restrictions into finite alphabets and gives
+the elementary box prices. Part C refines the entropy bound. Part D
+uses fractional powers of direction counts. Part E replaces the two
+smallest positive rows by long transfers and adds the costs.
+Equation numbers restart within each part. A price is a base-two
+logarithmic upper bound, or a weighted sum of these, unless another
+base is specified.
+
+\section*{A. Reading signed paths}
+
+Use integer paths of length \(H\le LN\) with common
+\(a_i\in\{1,2\}\). Set
+\[
+ A_{s:t}=\sum_{i=s}^{t-1}a_i,\qquad
+ Q_{s:t}=2^{A_{s:t}},\qquad \gamma=\log_2 3 .
+\]
+Assume \(A_{s:t}=\gamma(t-s)+O(1)\) on every interval,
+\(|X_i|\ll 3^N\) and \(|2^{a_i}X_{i+1}-3X_i|\ll1\).
+All constants, \(L\), the interval count bound and \(\eta>0\)
+are fixed independently of \(N\). The offset on \([s,t)\) is
+\[
+             Q_{s:t} X_t - 3^{t-s}X_s .
+\]
+The same setup allows signed combinations of a fixed number of
+these paths with bounded integer coefficients.
+
+\textbf{Claim.} If two paths have equal offsets on each of a bounded
+number of disjoint intervals of total length at least
+\((1+\eta)N\), then their states differ by \(O(H+1)\) at
+\emph{every} date. They need only agree on the \textbf{whole} offset of
+each interval. The constants are uniform in the locations of
+the intervals and the exponents.
+
+\subsection*{Proof}
+
+Write \(x\) for the difference and
+\(Z(t)=Q_{0:t}3^{H-t}x_t\). A single step changes \(Z(t)\)
+by \(O(3^H)\), by the discrepancy hypothesis. Thus
+\[
+ |Z(t)-Z(0)|\ll H3^H,\qquad |Z(t)|\ll 3^{H+N}.
+\]
+Suppose the claim fails and pass to a sequence with \(N\to\infty\)
+and \(|x_0|/(H+1)\to\infty\). The preceding estimates allow using
+date zero here no matter which date witnessed failure.
+Take a fixed number \(b\) of nonempty intervals \([l_i,u_i)\)
+along a subsequence and set \(z_i=Z(l_i)\).
+We have
+\[
+     Q_{0:u_i}\,3^{H-l_i}\mid z_i,\qquad
+     z_i/Z(0)\longrightarrow 1.
+\]
+Indeed \(Q_{l_i:u_i}\mid x_{l_i}\) by the zero offset and coprimality.
+
+Take a rational subspace \(V\subseteq\mathbb Q^b\) of least
+dimension \(r\) containing infinitely many vectors \(z\) in
+the sequence. Restrict to that subsequence. Its real span
+contains the all-ones vector by the displayed limit, so no
+coordinate functional vanishes on \(V\).
+
+Select two bases of the coordinate functionals on \(V\). For
+\(I_2\) take an independent set greedily in decreasing order
+of \(u_i\). For \(I_3\) do the same in increasing order of
+\(l_i\). Pass to a subsequence with the same choices of indices.
+We have
+\[
+        \sum_{i\in I_2}u_i-\sum_{i\in I_3}l_i
+            \ \ge\ \sum_{i=1}^b(u_i-l_i).                     \tag{1}
+\]
+To see this, at \(0\le j<H\) let \(P=\{i:u_i>j\}\) and
+\(R=\{i:l_i\le j\}\). By greediness, the selected counts in
+these sets are their ranks. Together the sets cover all indices.
+On a covered date they share a nonzero coordinate functional.
+Consequently \(\operatorname{rk}P+\operatorname{rk}R-r\) is
+nonnegative everywhere and at least one on the union of the
+intervals. Summing proves (1).
+
+Use any \(r\) independent coordinates as integer variables for
+\(z\) on \(V\). All coordinate functionals are fixed rational
+linear forms in these variables. At 2 and 3 use the two selected
+bases. Their combined product of absolute values is at most
+\[
+  2^{-\sum_{I_2} A_{0:u_i}}\,
+  3^{-rH+\sum_{I_3} l_i}
+       \ll 3^{-rH-(1+\eta)N}.
+\]
+At infinity take one of the variables and the differences of
+the others from it. These forms are independent and their
+product in absolute value is \(O(3^{rH+N}(H+1)^{r-1})\).
+The full product is exponentially small in \(N\), whereas
+the maximum of the variables is at most exponential for fixed
+\(L\). For \(r=1\) this contradicts the product formula for a
+nonzero integer. Otherwise the
+finite-place Subspace Theorem, Bilu, Theorem 2.3
+puts these points in finitely many proper rational subspaces.
+One contains an infinite subsequence, contrary to minimality.
+This proves the claim.
+
+\subsection*{Information cost}
+
+Suppose a partition has \(O(1+H/\sqrt N)\) blocks. Fixing
+the observations in the claim leaves \(O(H+1)\) possible
+integer values at each block endpoint. Thus the entire list of
+endpoint states has at most
+\(2^{O_L(\sqrt N\log(N+2))}=2^{o(N)}\) choices. This holds for
+any probability law and under any additional conditioning.
+All block offsets follow from those endpoint states. We do
+not deduce that the steps \emph{inside} the blocks are determined.
+
+The fixed number of separated intervals matters. The dimension
+and the finite list of possible forms in the Subspace Theorem
+are fixed before \(N\) tends to infinity. This argument gives
+no uniform estimate for a growing number of intervals and
+no effective starting value of \(N\).
+
+\section*{B. Integer paths, clipping and small alphabets}
+
+\subsection*{1. The input from integer paths}
+
+Logs in this part are binary. Write \(\gamma=\log_2 3\).
+For a finite set \(U\) of offsets in an abelian group, let
+\(B_{r,s}(U)\) count \(s\) ordered origins \(z_i\) and \(r\)
+directions \(b_j\) with all \(z_i+\omega\cdot b\) in \(U\) for
+\(\omega\in\{0,1\}^r\). Include repeated vertices. Use the rows
+\[
+ B_0=|U|,\quad B_1=B_{1,3},\quad B_r=B_{r,2}\quad(2\le r\le8).
+\]
+Thus row 1 is three ordered pairs with the same displacement.
+Row \(r\ge2\) is the ordinary cube of dimension \(k'=r+1\)
+by using the difference between the two origins as one more
+direction. Write \(v_r=1,6,8,16,\ldots,512\) for the corresponding
+numbers of vertex occurrences.
+
+For clarity, the mixed inequality used below says that prescribing
+different sets at different vertices costs at most the geometric
+mean of their homogeneous counts. For a cube use independent
+variables \(x_{j,0},x_{j,1}\) and put the vertex at the sum of
+the selected entries. For the three pairs use two axes with
+three and two choices. This samples origins and directions
+uniformly on a finite group. Condition on all but one axis and
+apply Hölder over the conditioned variables to the product of
+the separate slice averages. Repeating on each axis gives the
+claim. Integer counts follow by reducing modulo a sufficiently
+large number. Translations of the vertex sets can be unrelated.
+In particular we can remove arbitrary fixed translations of a
+\textbf{whole group of dates} before estimating its homogeneous count.
+
+Start the coefficient vector at \(c=(1)\). For \(s=2\) seven
+times then \(s=3\) once, replace it by
+\[
+ \left(\frac{1-\tau}2,\frac{c_0}{2s},\frac{c_1}2,\ldots\right),
+ \qquad \tau=c_0/s+\sum_{j>0}c_j.
+\]
+Write \(P(U)=\sum c_r\log B_r(U)\) for the final vector.
+Then \(\sum c_r v_r=43/12=:\Omega\).
+
+Here is the starting estimate, adapted from
+rStation 515, Lemma 3 and Appendix A.
+For \(N=\lceil\log_3 M\rceil,\ H=LN\) and a sufficiently large
+\textbf{fixed} integer \(L\), consider \(q\) integer paths of \(H\) steps
+whose states are distinct across the paths at each given date.
+Assume their common exponents \(a_i\in\{1,2\}\) satisfy
+\(A_{s:t}:=\sum_{i=s}^{t-1}a_i=\gamma(t-s)+O(1)\), and
+\[
+ |X_i|\ll 3^N,\qquad 2^{a_i}X_{i+1}=3X_i+O(1).
+\]
+Use blocks of length at most \(J=\lceil\sqrt N\rceil\), with
+\(O(1+\ell/J)\) blocks meeting any \(\ell\)-date interval.
+Let \(U_B\) contain all possible
+\(2^{A_{s:t}}X_t-3^{t-s}X_s\) on \(B=[s,t)\), with
+\(\log|U_B|=O(t-s)\). Then
+\[
+ \frac{\log q}{N}
+ \le \frac1H\sum_B P(U_B)+10^{-6}+o(1).                         \tag{1}
+\]
+Part C proves this recursion with arbitrary positive tolerance before the final improvements. Part A uses the finite-place Subspace Theorem to
+separate possible differences of paths agreeing in the future.
+All insertions and the tolerance are chosen before fixing \(L\).
+
+\subsection*{2. Passing to bounded digits}
+
+Suppose a row fails for unbounded \(M\). Use \(\lambda\) equal
+to its parts per million divided by \(10^6\), and
+\(\lambda'=\lambda+10^{-9}\). Call \(y_i>FM\) high.
+Skip single high starts and take disjoint windows of \(H\)
+departures starting low whenever possible, keeping a final endpoint.
+The windows with at most \(\lambda'H\) high departures cover at
+least \((1-\lambda/\lambda')k-O(H)\) positions. This gives
+\(\gg k/H\) usable starts.
+
+Write
+\[
+ \log(y_i/M)=h_i+\theta_i,\quad 0\le\theta_i<1,\quad
+ a_i=\lfloor\theta_i+\gamma+\log(1+1/(3y_i))\rfloor,\quad
+ Y_i=2^{2-h_i}y_i .
+\]
+Then \(Y_i\in[4M,8M)\),
+\(2^{a_i}Y_{i+1}=3Y_i+2^{2-h_i}\) and the true number of halvings
+is \(a_i+h_i-h_{i+1}\ge1\). The phase follows rotation by
+\(\gamma\) with total error \(O(H/M)\) modulo one. Set
+\(v=\log(F/4)\) and \(C_i=2\) for \(\theta_i\le v\), otherwise 1.
+High means \(h_i>C_i\). Put \(X_i=\lfloor Y_i\rfloor\).
+This gives the bounded digits and discrepancy in (1). Low starts
+have distinct integral \(Y_0\) since their odd parts recover \(y_0\).
+The estimate \(X_i=3^i2^{-A_{0:i}}X_0+O(H+1)\), with leading
+factor bounded away from zero, permits spacing the starts by a
+large constant times \(H+1\). This ensures distinctness at every
+date and costs only \(O(\log H)\) bits.
+
+The displacement estimate above follows by unrolling the equation and using \(2^{A_{s:t}}\asymp 3^{t-s}\). The floor changes each digit by a bounded amount. We detail the remaining losses from \href{https://rstation.ai/problems/collatz/papers/515/v1}{the window and clipping
+argument, Secs. 4.2--4.3}.
+Fix the initial phase bin of length \(1/H\) and all actual exponents
+and caps. Relative to the nominal rotation from a representative
+of the bin, only dates within \(O(1/H+H/M)\) of finitely many
+cuts can be ambiguous. Uniform equidistribution of an irrational
+rotation gives \(o(H)\) such dates, also for the partition in Sec. 3.
+Use a representative avoiding cut endpoints. This costs \(o(N)\)
+bits for fixed \(L\).
+
+From a low cut go to the last available low cut within the next
+\(J\) dates, giving a good block. If none exists, split the gap
+to the next low cut or the end at intervals of \(J\), calling
+the pieces bad. Two adjacent good blocks have total length \(>J\).
+The construction gives the required local block count. Fix these
+cuts and the high count of each good block for \(o(N)\) bits.
+For a bad fraction \(\beta\) of dates, at most
+\((\lambda'-\beta)H+o(N)\) high dates remain on good blocks.
+A bad block of length \(\ell\) costs at most
+\(\gamma\ell+O(\log(J+1))\), since its integer offsets have size
+\(O((\ell+1)3^\ell)\) and \(P(U)\le\log|U|\) by the insertion
+recursion.
+
+On each good block clip the heights at the caps, writing
+\(\bar h_i=\min(h_i,C_i)\), \(r_i=h_i-\bar h_i\). We have
+\[
+ \bar h_{i+1}\le\bar h_i+a_i-1,\qquad
+ 0\le r_{i+1}\le r_i+D_i,\qquad
+ D_i=a_i-1+C_i-C_{i+1}\in\{0,1\}.
+\]
+Indeed \(a_i=1\) requires \(C_i=2\), and at \(a_i=2\)
+the phase decreases. The two endpoints are low. Thus the
+actual offset equals
+\[
+ Z_{s:t}=\sum_{i=s}^{t-1}3^{t-1-i}2^{A_{s:i}+2-\bar h_i}          \tag{2}
+\]
+plus a translation depending only on the residual word, since
+a changed term has \(\bar h_i=C_i\). Both endpoints are integral,
+so the translation is integral for a realized word.
+
+For \(0<z<1,\ T=1/(1-z)\), the identity
+\(\sum_{j=0}^{r+D}z^{[j>0]}T^j=T^{r+D}\)
+bounds the number of residual words with \(u\) high departures
+by \(z^{-u}T^{\sum D_i}\). Here \(\sum D_i=(\gamma-1)\ell+O(1)\).
+Assign a translation at each vertex and apply the mixed inequality.
+Thus the total extra cost per date over good blocks is at most
+\[
+     \Omega((\gamma-1)\log T+(\lambda'-\beta)\log(1/z))+o(1).
+                                                                    \tag{3}
+\]
+The residual choices are charged inside the blocks. Fixing them
+across a whole window would be too expensive.
+
+\subsection*{3. Return words and their grouping}
+
+The following partition is useful precisely at and above
+\(F_0=729/128\). Define
+\[
+ u=2-\gamma,\quad b_0=2\gamma-3,\quad
+ a=u-2b_0=8-5\gamma,\quad d=b_0-2a=12\gamma-19,\quad
+ e=\log(F/F_0).
+\]
+Then \(3d<a<4d\), \(d<e<a-2d\), \(u<v<1-u\) and
+\(v=u+a+d+e\). Letters record (exponent, cap).
+Write \(A=(1,2),\,B=(2,1),\,S_j=(2,j)\), and let \(P=AB\)
+in word expressions.
+
+Use the nominal rotation. Its interval frequencies are uniform in the starting point by the geometric-sum proof of Weyl equidistribution. A finite union of shrinking intervals around fixed cuts consequently has frequency tending to zero. At phase \(u+x,\ 0\le x<b_0\),
+one \(S\) leads to phase \(x\). While below \(u\), two letters
+\(P\) increase the phase by \(b_0\), with the intervening phase
+above \(v\). The return word to \([u,u+b_0)\) is \(SP^3\)
+if \(x<a\) and \(SP^2\) otherwise. Its new coordinate is
+\(x-a\bmod b_0\). Join each seven-date word to its preceding
+five-date word. This is possible since \(2a<b_0\). On the
+remaining section \([a,b_0)\) the two rules are now
+
+\begin{itemize}
+\tightlist
+\item
+  \(x\ge 2a\) gives a single five-date word and \(x'=x-a\).
+\item
+  \(a\le x<2a\) gives a twelve-date word and \(x'=x+d\).
+\end{itemize}
+
+The cap of an initial \(S\) is 2 precisely up to
+\(x=a+d+e\), ignoring the finitely many partition endpoints.
+In particular, at \(x=2a+r,\ 0\le r<d\), the single word
+\(L=S_1P^2\) is followed by twelve-date words beginning at
+\(a+r,a+r+d,\ldots\) until reaching \(2a\). The first of them
+is \(E=S_2P^2S_2P^3\). For the remaining words use
+\(E=S_2P^2S_2P^3\) at starts with coordinate at most \(a+d+e\)
+and \(D=S_1P^2S_2P^3\) otherwise. Part D gives the resulting five
+group frequencies. A word ends after its last departure. The label \(D\) here denotes a word, distinct
+from the one-date letter used later in Part E.
+
+End fragments have bounded
+length. On good blocks fix all clipped heights in fragments and
+in any group meeting an ambiguous date. This costs \(o(N)\)
+bits. We count the remaining whole groups with all allowed
+internal transitions. We can drop transitions from one group
+to the next. All the previous selections together still leave
+\(q\ge k\,2^{-o(N)}\) paths in (1).
+
+\subsection*{4. Moving the first bit}
+
+Each complete group begins and ends at a cut with cap 1.
+Its contribution before external scaling is \(Z/2\), using
+(2). For consecutive such groups with normalized values \(V,W\)
+and second length \(\ell\), concatenation gives
+\(3^\ell V+2^{A_{\rm first}}W\).
+The modulus of a group is \(2^{A_{\rm group}}\). To count a
+box of integer offsets, subtract the fixed contributions, then
+reveal whole groups in date order. Divide the box equations by
+the common starting power of two and reduce modulo the group
+modulus. Terms from later groups disappear and the common
+factor from future powers of three is a unit. The solutions
+at each stage, if any, are a translate of the box equations.
+The mixed inequality thus bounds the cost by that group\textquotesingle s
+homogeneous modular count. The residue at each vertex recovers
+the word. In (2) the binary exponents are strictly increasing
+by the clipped transition, and at the first differing height
+the smaller exponent detects the difference. Since the final
+letter is \(B\), this smaller exponent is strictly below
+\(A_{\rm group}+1\). This also justifies retaining exact earlier
+values between groups. The argument works across fixed fragments.
+
+Set \(t=3^{12}=531441\) and \(n=2^{19}=524288\).
+The exponent sums on the five- and twelve-date words are 8 and
+19, respectively. Write \(V=Z_L/2\). For any twelve-date word
+let \(c\) be 1 if it starts at height 2 and 0 otherwise, and put
+\[
+                 H_c=(Z_{12}-tc)/2 .
+\]
+This is integral since the first digit alone determines the
+parity. We also use \(H_c\) to denote the alphabet. \(H_0\)
+is exactly the alphabet of \(D\). The last height of \(L\)
+equals 0 or 1. Only a final 1 allows \(c=1\). This gives
+\[
+     Z_{LE}/2=t(V+128c)+256H_c .                               \tag{4}
+\]
+The lower letter \(V+128c\bmod256\) has \textbf{41} possibilities,
+30 tagged zero and 11 tagged one, all distinct. Allowing a tag
+one at every one of the 30 positions would lose the gain.
+
+For \(LEE\) write \(s\) for the corresponding bit of the second
+\(E\). In place of (4) we get
+\[
+    Z_{LEE}/2=t\big(t(V+128c)+256(H_c+2^{18}s)\big)+2^{27}H_s.
+                                                                    \tag{5}
+\]
+For \(s=1\) the last height of the first \(E\) must be 1.
+Let \(H_c^+\) include \(H_c\) and exactly these additional
+half-modulus shifts. The residues remain distinct, so the low
+choice determines \(s\). The construction is checked in
+the scalar replay.
+
+{\def\LTcaptype{none} % do not increment counter
+\small
+\begin{longtable}[]{@{}lrl@{}}
+\toprule\noalign{}
+Alphabet & Size & Description in the C replay \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(H_0\) & 4141 & kind 1 \\
+\(H_1\) & 2625 & kind 3 \\
+\(H_0^+\) & 5657 & kind 5 \\
+\(H_1^+\) & 3586 & kind 7 \\
+\end{longtable}\normalsize
+}
+
+The C replay uses the raw odd alphabet before subtracting \(t\)
+and halving in kinds 3 and 7. Translation preserves all homogeneous
+counts. Even residues modulo \(2^{20}\) are a copy of the residues
+modulo \(n\), and integer doubling also preserves the equations.
+
+\subsection*{5. Keeping the face carries on the following words}
+
+Consider a fixed row \(r>0\). Once an initial part satisfies the
+box equations modulo its modulus \(m_0\), choose integral lifts
+of the origins and directions in those equations. Subtract the
+lifted box from the true vertices and divide by \(m_0\), obtaining
+integer translations \(z_j\) indexed by vertices. For row 1 use
+the differences of the three parallel displacements. For the
+other rows use the alternating sums on the square faces. These
+are the \textbf{carries} of the array \(z\). They all vanish exactly
+when the prior vertices already form an integer box, since
+in a cube all parallel edges then have the same increment.
+
+After appending \(D\) with vertex values \(Y_j\in H_0\), the
+new test is that \(Y_j+t z_j\) form a box modulo \(n\).
+Demanding an integer box instead gives precisely the transitions
+to all carries zero. A carry \(h\) on a given face becomes
+\((th+\partial Y)/n\) where \(\partial\) is its alternating
+sum. For row 1 use the corresponding four entries.
+
+Every incoming carry to a \(D\) has absolute value at most 80.
+Indeed the ranges of \(V\) and \(Z_E\) are 523 and 5913325.
+After \(LE\) we may use the bound
+\(2(523t+128\cdot5913325)/2^{27}<16\). Appending any further
+twelve dates maps an upper bound \(R\) to at most
+\((tR+5913325)/n\), since the normalized range is at most
+\(5913325/2\). Even three such updates remain below 80.
+This argument uses the original (unshifted) vertices of the
+group, so (5) does not enlarge the bound.
+
+Write \(B\) for \(B_r(H_0)\) modulo \(n\), \(Z\) for the
+integer count and \(z_0=Z/B\). With zero incoming carries,
+the total number of extensions is \(B\), of which \(Z\) are exact.
+With a nonzero carry we bound those two quantities by
+\(\rho_m B\) and \(\rho_z Z\), respectively. Here is how the
+two factors are obtained. Perform the calculation separately on
+the cyclic group and on the integers.
+
+\begin{itemize}
+\tightlist
+\item
+  For row 1 let \(R(u)\) count pairs at signed difference \(u\).
+  The three pairs at a common displacement now have three shifts
+  which are not all identical. Choose a shift distinct from the
+  other two. Keeping its factor, bound the product of the other
+  two by the mean of their squares. The extension count is at most
+  \(\max_{1\le h\le80}\sum_u R(u)^2R(u+th)\). Symmetry handles
+  either sign. Divide by the corresponding homogeneous count.
+\item
+  For row \(r\ge2\) take an axis of a face with nonzero carry.
+  Let \(F(u)\) count the \((k'-1)\)-cubes in
+  \(H_0\cap(H_0-u)\). There are \(p=2^{k'-1}\) parallel edges
+  along the chosen axis. Fixing their shared translated increment
+  \(u\), the allowed starting vertices are translates of the
+  respective intersections. The mixed inequality in dimension
+  \(k'-1\) gives the bound
+  \(\prod_{j=1}^p F(u+a_j)^{1/p}\).
+  Two shifts differ by \(th\) for \(1\le |h|\le80\).
+  Sum in \(u\) by Hölder, combining this pair with exponent \(p/2\)
+  and using exponent \(p\) elsewhere. Since \(\sum F\) is the
+  homogeneous count, the required factor is at most
+  \[
+       \left(
+       \max_{1\le h\le80}
+       \frac{\sum_u\sqrt{F(u)F(u+th)}}{\sum_u F(u)}
+       \right)^{2/p}.                                          \tag{6}
+  \]
+  The nonzero shifts remain nonzero modulo \(n\). Integer sums
+  use zero outside the support.
+\end{itemize}
+
+The two bounds in a row concern the same transition. They may
+be used together because the additional future cost for an
+exact lift is nonnegative. Start \(X_0=Y_0'=1\) and put
+\[
+ X_{j+1}=Y_j'+z_0(X_j-Y_j'),\qquad
+ Y_{j+1}'=\rho_mY_j'+\rho_z z_0(X_j-Y_j').                       \tag{7}
+\]
+After dividing by \(B^j\), these bound the cost of \(j\) following
+\(D\)\textquotesingle s given zero and nonzero incoming carries, respectively.
+The replay checks \(0<Y_j'\le X_j\) for the three iterations.
+In (7) the symbols stand for upper bounds and use the explicitly
+rounded factors, so no monotonicity assumption on an unknown
+true continuation cost is needed.
+
+\subsection*{6. Combining the cuts}
+
+Let \(D_r,O_r\) be the modular counts of \(H_0,H_1\) and
+\(D_r^+,O_r^+\) those of the extended alphabets. In the 41-element
+alphabet count lower boxes by the number of occurrences of tag
+one, repeated vertices included. Call this histogram \(N_r(i)\).
+Write
+\[
+  M_r(A,B)=\sum_i N_r(i) A^{1-i/v_r} B^{i/v_r},\qquad
+  C_r=M_r(D_r,O_r),\qquad C_r^+=M_r(D_r^+,O_r^+).
+\]
+For \(LE\) reduce (4) first modulo 256. Given that lower box,
+the next count is a box on the possibly different alphabets
+\(H_c\) with known translations, so its cost is at most the
+geometric mean above. If the output is to have zero carries,
+use the integer mixed inequality at that step. This costs a
+fraction at most
+\[
+ w=\max\{B_r^{\mathbb Z}(H_0)/D_r,\
+             B_r^{\mathbb Z}(H_1)/O_r\}
+\]
+of the same upper bound. For \(LEE\) first use the two lower
+cuts in (5), which together cost at most \(C_r^+\). The last
+\(H_s\) then costs at most \(D_r\) in all and \(wD_r\) for the
+exact lifts, since \(O_r\le D_r\). This last estimate allows
+arbitrary incoming translations. In particular we need no
+independence of two consecutive high starts.
+
+For \(r>0\), use \(L_j=Y'_j+w(X_j-Y'_j)\) with (7). The three
+group costs in this row, in table order, are bounded by
+\[
+        C_rD_r^2 L_2,\qquad C_rD_r^3 L_3,\qquad C_r^+D_r^3 L_2.
+                                                                    \tag{8}
+\]
+For \(r=0\) the first two counts are \(C_0D_0^2,C_0D_0^3\)
+and the last is
+\((C_0D_0+(C_0^+-C_0)O_0)D_0^2\). Indeed the added lower
+elements require \(s=1\). Here \(C_0=153105\) and \(C_0^+=209156\).
+
+\section*{C. Pairing differences and counting their lifts}
+
+\subsection*{1. The improved integer-path inequality}
+
+Use the integer paths, blocks, \(H=LN\), offsets \(U_B\),
+boxes \(B_j\), coefficients \(c_j\) and logarithms to base 2
+of Part B, Sec. 1.
+For a nonempty finite set \(U\) of offsets put
+\[
+ U[d]=U\cap(U+d),\quad R(d)=|U[d]|,\quad
+ A(h)=\sum_d R(d)^2 R(d-h)^2,\quad W(U)=\sum_h A(h)^3 .
+\]
+Thus \(B_1(U)=\sum_d R(d)^3\). Our replacement for \(\log B_1\) is
+\[
+              Q(U)=\tfrac13\log B_1(U)+\tfrac16\log W(U).       \tag{1}
+\]
+It cannot be worse. Applying Hölder to
+\(R(d)R(d-h)\), \(R(d)\), \(R(d-h)\) with exponents \(3,3,3\)
+and summing the cubed result over \(h\) gives \(W\le B_1^4\).
+The number of vertex occurrences is 24 for \(W\), so the total
+charge for translations stays \(6/3+24/6=6\) in (1).
+
+Write \(P_*(U)\) for the final price after seven insertions with
+\(s=2\) and one with \(s=3\), replacing its last three-pair
+logarithm by (1). For every fixed \(\epsilon>0\), for all
+sufficiently large fixed \(L\), the number \(q\) of paths
+distinct from one another at each date satisfies
+\[
+  \log q\ \le\ L^{-1}\sum_B P_*(U_B)+(\epsilon+o(1))N .         \tag{2}
+\]
+We give the entropy argument, including the averaging, below.
+
+\subsection*{Reading lists}
+
+Use Shannon entropy \(\mathcal H\) in bits. We use subadditivity,
+the chain rule and the elementary weighted bound
+\(\mathcal H(Z)+\mathbb E\log f(Z)\le\log\sum_z f(z)\)
+for weights positive on the support. The last bound is Jensen\textquotesingle s
+inequality for \(\log(f(Z)/\Pr(Z))\), with the denominator
+evaluated at the sampled outcome.
+
+Fix \(0<\tau<1\) and small \(\eta>0\). Consider a past interval
+\(I\) of length \(L_0N\) followed by a future interval \(J\)
+of length \(\lceil(1-\tau+\eta)N\rceil\).
+Use the original blocks, cut at the ends of the intervals.
+Give cut pieces all bounded-digit offsets there. The discrepancy
+condition bounds each such offset on \(\ell\) steps by
+\(O((1+\ell)3^\ell)\), so a bounded number of cuts costs
+\(O(\sqrt N)\) bits at any fixed stage.
+
+Let \(D\) be the random list of all boundary states on \(I\)
+of a signed difference path whose \textbf{whole} offset on \(J\)
+vanishes. Write \(d_B\) for its signed offset in block \(B\)
+of \(I\). By the separated-interval lemma,
+observing the offsets of this list over any interval of
+\(\lceil(\tau+\eta)N\rceil\) dates in \(I\), expanded to
+enclosing blocks, determines \(D\) up to \(2^{o(N)}\) choices.
+Consequently
+\[
+ \mathcal H(D)\le \frac{\tau}{L_0}\sum_{B\subset I}
+             \mathcal H(d_B)+E_N,\qquad
+ E_N=O((\eta+1/L_0)N)+o(N).                                    \tag{3}
+\]
+Here and below constants in the \(o(N)\) may depend on all
+fixed parameters, including \(L\). For (3) average over the
+possible starting dates in \(I\). More generally a window of
+length \(\lceil\delta N\rceil\), \(0<\delta\le 2\), meets a
+given block for at most \(\delta N+O(\sqrt N)\) starts. There
+are \((L_0-O(1))N+O(1)\) available starts even if we exclude a
+specified interval of length \(O(N)\) and the windows meeting
+it. Each local entropy is \(O(|B|)\). This proves the claimed
+error for \(\delta=\tau+\eta\) and applies equally to conditional
+entropies and other fixed fractions below.
+
+\subsection*{Pairing the differences}
+
+Now assume \(R_B(d_B)>0\) on the support, with \(R_B\) formed
+from \(U_B\). We claim the stronger weighted inequality
+\[
+ \mathcal H(D)+\frac{\tau}{L_0}\sum_{B\subset I}
+                   3\mathbb E\log R_B(d_B)
+   \le \frac{\tau}{L_0}\sum_{B\subset I} Q(U_B)+O(E_N).          \tag{4}
+\]
+
+Fix a window of \(\lceil 2\tau N/3\rceil\) dates in \(I\)
+expanded to whole blocks, and let \(S\) be its list of offsets.
+Sample \(D,D'\) independently conditional on a common sample of
+\(S\). Both marginals retain their original law. Put \(E=D-D'\)
+componentwise and \(e_B=d_B-d'_B\). For this placement,
+\[
+  2\mathcal H(D)=\mathcal H(S)+\mathcal H(E)+\mathcal H(D\mid E).
+\]
+Indeed \(S\) is a function of either list and the pair is
+equivalent to \((D,E)\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(E\) has zero whole offset on both the chosen window and
+  \(J\). Any disjoint third observation in \(I\) of
+  \(\lceil(\tau/3+\eta)N\rceil\) dates, expanded to blocks,
+  determines \(E\) up to \(2^{o(N)}\) possibilities. In using
+  the interval lemma one can take any representatives of the
+  lists on \(I\cup J\). Avoid the expanded second window.
+\item
+  Given \(E\), read \(D\) as in (3). For each observed block
+  \(\mathcal H(d_B\mid E)\le\mathcal H(d_B\mid e_B)\).
+\end{itemize}
+
+Average these two estimates for each fixed placement first.
+Then average over the placement defining \(S\), indicated by
+brackets below. The same window estimate bounds its entropy.
+Thus \(2\mathcal H(D)\) is at most
+\[
+ \frac{\tau}{L_0}\sum_{B\subset I}\left(
+   \tfrac23\mathcal H(d_B)+
+   \left\langle \tfrac13\mathcal H(e_B)+
+                  \mathcal H(d_B\mid e_B)\right\rangle\right)
+     +O(E_N).
+\]
+The law of \(e_B\) may depend on this placement.
+
+Add \(6\mathbb E\log R_B(d_B)\) inside the sum. Suppress \(B\).
+Use two copies of the log in
+\[
+ \tfrac23\big(\mathcal H(d)+3\mathbb E\log R(d)\big)
+             \le\tfrac23\log B_1.
+\]
+Use the remaining four, by equality of the two marginals, in
+\[
+ \mathcal H(d\mid e)+2\mathbb E\log R(d)+2\mathbb E\log R(d')
+       \le\mathbb E\log A(e).
+\]
+Finally \(\mathcal H(e)/3+\mathbb E\log A(e)\le(\log W)/3\).
+These estimates hold for each placement, including when some
+offsets have zero multiplicity away from the support. Divide
+by two to obtain (4).
+
+\subsection*{Inserting the weighted estimate}
+
+Here are details connecting the entropy calculation to (2).
+For the initial price \(\log|U|\), an interval of \(N\) dates
+determines the ending state modulo \(3^N\) from its offsets,
+since the power of two is invertible there. Bounded size leaves
+\(O(1)\) lifts, and the ending state distinguishes paths.
+Averaging these windows proves the initial bound up to
+\(O(N/L)+o(N)\).
+
+Suppose the previous price is
+\(P=\sum_{j\ge0} b_j\log B_j\), where all its positive rows
+have \textbf{two} origins, including \(j=1\) at this stage.
+Put \(\tau=b_0/s+\sum_{j>0}b_j\), with \(s=2\) for the first
+seven insertions and \(s=3\) for the last.
+At each date with room on both sides use \(I,J\) as above.
+Take a uniform path \(X\) and an independent conditional copy
+\(Y\) given its list of offsets on \(J\). For their boundary
+difference \(D\) on \(I\) we get
+\[
+  2\log q \le \sum_{B\subset J}\log|U_B|+\mathcal H(D)
+          +\mathcal H(X,Y\mid D).
+\]
+Here \(X,Y\) denote the path indices. Given \(D\), the state of
+\(X\) at the common endpoint determines that of \(Y\) there.
+All paths are distinct at this date. Conditional on \(D\), the
+support of \(X\) on \(I\) is therefore large enough to count
+the pairs. Its possible offsets lie in \(U_B[d_B]\).
+Applying the preceding bound to that support gives
+\[
+ \mathcal H(X,Y\mid D)
+ \le L_0^{-1}\sum_{B\subset I}\mathbb E P(U_B[d_B])
+                 +(\epsilon_1+o(1))N .
+\]
+This is a bound by the log of a support size, so the conditional
+law need not be uniform.
+
+Allocate \(b_j/\tau\) of \(\mathcal H(D)\) to each \(j>0\).
+Use (3) and the weighted entropy bound with
+\(\sum_d B_{j,2}(U[d])=B_{j+1,2}(U)\). For the remaining
+\(b_0/(s\tau)\) use (3) and \(\sum_d R(d)^2=B_{1,2}\)
+when \(s=2\), and (4) when \(s=3\). Thus the total past
+contribution has price
+\[
+       (b_0/s)\,T_s(U)+\sum_{j>0}b_j\log B_{j+1,2}(U),
+       \quad T_2=\log B_{1,2},\quad T_3=Q,
+\]
+summed over \(I\) and divided by \(L_0\), up to the stated
+errors. All prices are nonnegative and \(O(|B|)\). Average
+the common endpoint over its \((L-L_0-O(1))N+O(1)\) choices.
+A block occurs in at most \(L_0 N+O(\sqrt N)\) past intervals
+and \((1-\tau+\eta)N+O(\sqrt N)\) future intervals. After
+division by two, the new price is half the sum of the above
+past price and \((1-\tau)\log|U|\). This is the coefficient
+recursion asserted in (2). The error divided by \(N\) is at
+most \(\epsilon_1/2+O(\eta+1/L_0+L_0/L)+o(1)\). Choose
+\(\epsilon_1,\eta\) small, then \(L_0\) large enough for
+the preceding estimate and the margin, then \(L\) sufficiently
+large. This completes the fixed number of insertions.
+
+\subsection*{2. The 24-vertex count at a binary cut}
+
+For each of three rows \(i\) use two slots with displacements
+\(d_i,d_i-h\), respectively. In each slot take two ordered
+pairs at that displacement. This gives exactly \(W\). Repeated
+vertices count with multiplicity. We need the mixed inequality
+for this array, including independent translations at all
+vertices.
+
+Work in a finite cyclic group and allow nonnegative weights.
+For functions \(a,b\) write
+\(R_{a,b}(u)=\sum_x a(x)b(x-u)\).
+For a weight \(f\) put \(T(f)=\sum_h R_{f,f}(h)^3\). The
+ordinary three-pair mixed inequality of
+Part B, Sec. 1
+applies to the six slots, with a slot function
+\(R_{a,b}R_{c,d}\). For each such function, Cauchy over the
+expanded sum gives
+\[
+       T(R_{a,b}R_{c,d})\le
+           \sqrt{T(R_{a,b}^2)T(R_{c,d}^2)} .
+\]
+Also
+\[
+ T(R_{a,b}^2)\le
+          \sqrt{T(R_{a,a}^2)T(R_{b,b}^2)}.                     \tag{5}
+\]
+Indeed, with unnormalized Fourier transform, the transform of
+\(R_{a,b}\) is \(\widehat a\,\overline{\widehat b}\).
+Cauchy in the convolution for the transform of its square yields
+\[
+ |\widehat{R_{a,b}^2}(\xi)|\le
+  \sqrt{\widehat{R_{a,a}^2}(\xi)\widehat{R_{b,b}^2}(\xi)}.
+\]
+Both factors on the right are nonnegative. For group order \(m\),
+\[T(f)=m^{-2}\sum_{\xi+\zeta+\nu=0}
+ |\widehat f(\xi)\widehat f(\zeta)\widehat f(\nu)|^2.\]
+A further Cauchy inequality proves (5). Taking the sixth roots
+at the slot step proves the geometric mean bound over all
+24 vertices. Large enough moduli give the integer version.
+For indicators, \(T(R_{a,a}^2)\) is precisely \(W\) of the set.
+
+The defining relations are equality of the two differences
+in each slot and equality between rows of the differences
+between slots. They have no extra solution multiplicity, since
+\(d_i,h\) are read off the entries. At a modular cut, a solution
+lifts to an integral array by lifting each direction, the common
+shift and one entry of each pair. The remaining entries follow.
+Consequently, as in Part B, Sec. 4,
+after a lower array is chosen the next count is translated
+vertex by vertex. The mixed inequality bounds it by the
+homogeneous count when the allowed alphabets are the same.
+This proves the product bound over complete groups, including
+through fixed fragments. It also justifies the per-vertex
+translation costs from unbounded excursions.
+
+\subsection*{3. Counting the first two words together}
+
+Keep the calendar, the shifts and the notation \(L,E,D,H_c,H_c^+\)
+of Part B, Secs. 3--4.
+Here \(L\) in a word is the five-date word. Let \(t=3^{12}\)
+and \(n=2^{19}\). Use either the ordinary or extended high
+alphabet \(J_c=H_c\) or \(H_c^+\), respectively. The two-word
+prefix alphabet modulo \(256n\) is
+\[
+  U=\{t x+256 y:(x,c)\text{ one of the 41 leading letters},
+                                     \ y\in J_c\}.
+\]
+The representatives \(x=Z_L/2+128c\) here have \textbf{not} been
+reduced. In the extended case each added value has a unique
+second marker \(s=1\), and the original subset has \(s=0\).
+
+For each \(0\le d<256\) write
+\(R_d(v)=R_U(td+256v)\). For every pair of leading
+letters \((x,i),(y,j)\) with \(x-y=d+256k\), add
+\(R_{J_i,J_j}(v-tk)\) to \(R_d(v)\). This is an equality
+on \(\mathbb Z/n\), with no choice of lift left to make.
+The first count is \(\sum_{d,v}R_d(v)^3\). For the second,
+put \(g(d)=T(R_d^2)^{1/6}\) on \(\mathbb Z/256\). Then
+\[
+                   W(U)\le T(g).                                \tag{6}
+\]
+Indeed, reduce the three rows of two slots to their lower
+displacements, stripping the unit \(t\). This gives a
+three-pair configuration on \(\mathbb Z/256\). Its lifts in
+the six slots solve translated three-pair equations on
+\(\mathbb Z/n\), weighted by \(R_d^2\) in their respective
+slots. Apply the mixed three-pair inequality. This retains
+much of the loss from incompatible binary lifts at the first
+cut.
+
+{\def\LTcaptype{none} % do not increment counter
+\small
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Prefix & Exact \(B_1\) & Upper bound on \(W\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Ordinary & 37242866793076941 & \(8.26135\cdot 10^{63}\) \\
+Extended & 130416097206762766 & \(1.51125\cdot 10^{66}\) \\
+\end{longtable}\normalsize
+}
+
+\subsection*{4. A nonzero carry for the new count}
+
+The following twelve-date \(D\) uses the common alphabet
+\(H_0\). As in Part B, Sec. 5,
+subtract a lifted array from the actual prefix and divide by
+the prefix modulus. The resulting integer translations at the
+vertices are multiplied by \(t\) at the next test. Call the
+incoming carries zero if those translations themselves form
+a valid integer array. Equivalently, the actual prefix is an
+integer array.
+
+At modulus \(m=n\) or \(2n\), form \(R,A,W_m\) for \(H_0\).
+With zero carries there are \(W_n\) modular choices, of which
+at most \(W_{2n}\) give an integer array. For nonzero carries
+we claim corresponding upper bounds of \(\rho_n W_n\) and
+\(\rho_{2n} W_{2n}\), where
+\[
+ \rho_m=\frac1{W_m}\max_{1\le h\le160}
+       \sum_v A(v)^{5/2} A(v+th)^{1/2}.                         \tag{7}
+\]
+An integer array in particular passes the doubled-modulus test.
+That test translates by the same integers and requires no
+choice of signs for the incoming carries.
+
+To prove (7), in one row each pair has an offset added to
+its displacement. Write these four shifts, before multiplication
+by \(t\), as \(a,b\) in one slot and \(c,d\) in the other.
+At fixed outer displacement \(v\), sum the four translated
+factors \(R\) over the row variable. Cauchy, grouping either
+matching of the two slots, bounds this sum by
+\[
+    \sqrt{A(v+t(c-a))\,A(v+t(d-b))}
+\]
+or by the expression with \(c,d\) interchanged. The sign
+convention is immaterial if used consistently. The factors
+in the formula follow by squaring the two matched products
+and shifting the summation variable. Thus all three rows
+give six translated copies of \(\sqrt A\).
+
+We can select the matchings so the six shifts are not all
+equal. Otherwise, keeping two rows fixed and changing the
+third, all four possible cross differences in each row equal
+the same constant. This forces \(a=b,\ c=d\) in every row,
+with common difference between slots. These are precisely
+the zero-carry relations. The difference of any two of the
+six selected shifts, before multiplication by \(t\), has
+absolute value at most 160. In fact each is a signed sum
+of four pair differences of the actual prefix, divided by
+the prefix modulus, with the lifted array cancelling. This
+is twice the four-entry range estimate of Part B, Sec. 5.
+A nonzero difference persists modulo both moduli.
+
+For completeness let \(f=\sqrt A\). Keep two factors with
+different shifts and bound the other four by the mean of
+their fourth powers. Each term now has the form \(x^4yz\)
+at three shifts, with the shifts for \(y,z\) distinct.
+If \(x\) uses either of these shifts the term is of type
+\(x^5y\) after relabeling. Otherwise use
+\[
+ 8x^4yz\le 3x^5y+xy^5+3x^5z+xz^5 .
+\]
+This follows from \(2yz\le y^2+z^2\) and
+\(3x^4+y^4-4x^3y=(y-x)^2(y^2+2xy+3x^2)\).
+Summing over \(v\), each fifth-power term is covered by (7)
+using evenness of \(A\). This proves the claimed upper bounds.
+The replay bounds \(\rho_n,\rho_{2n}\) by \(0.34189020\)
+and \(0.29330085\), respectively.
+
+\subsection*{5. Charging the second raised start}
+
+Use a row with \(v\) vertex occurrences. For the unmarked and
+marked twelve-date alphabets \(H_0,H_1\) call their modular
+counts \(D_*,O_*\), with \(O_*\le D_*\). Let \(C,C^+\) be
+upper bounds for the ordinary and extended two-word prefix
+counts of Sec. 3. For the one-vertex and cube rows use the prices
+of Part B, Sec. 6.
+For \(B_1,W\) use the direct calculation in Sec. 3 above.
+
+On the group \(LEEDD\) the last \(E\) at a vertex has
+alphabet \(H_s\), where the marker is determined by the
+extended lower prefix. Conditional on the lower array,
+the mixed inequality costs at most
+\(D_*\,u^{\#\{s=1\}}\), where \(u=(O_*/D_*)^{1/v}\).
+Thus weight the extended prefix by one on the ordinary
+subset and by \(u\) on the added letters. This weight is
+\((1-u)1_{\rm ordinary}+u1_{\rm extended}\).
+Expand multilinearly and use the mixed inequality on every
+term. The resulting replacement for \(C^+\) is
+\[
+             C^\dagger=
+      \big((1-u)C^{1/v}+u(C^+)^{1/v}\big)^v.                   \tag{8}
+\]
+Only the prefix cost has changed. The \(D_*\) for the last
+\(E\) is still to be included. If exact outgoing carries are
+required, multiply that same bound by the larger of the two
+ratios of exact to modular counts for \(H_0,H_1\), or by their
+upper bounds from doubled moduli for \(W\).
+
+Use the transfer of Part B, (7).
+Specifically, \(X_0=Y_0=1\) and
+\[
+ X_{j+1}=Y_j+z_0(X_j-Y_j),\qquad
+ Y_{j+1}=\rho_mY_j+z_0\rho_z(X_j-Y_j),\qquad
+ L_j(b)=Y_j+b(X_j-Y_j).
+\]
+Here \(z_0\) is the exact to modular ratio for \(H_0\) and
+\(w\) the larger ratio for \(H_0,H_1\). For \(W\) substitute
+the doubled to ordinary ratios, and use (7) of \textbf{this} part
+at \(n,2n\) for the two shift factors. The transfer only
+requires a simultaneous upper bound on the total count and
+the count with exact outgoing carries, since \(X_j\ge Y_j\).
+In particular, no transition is classified as exact simply
+because it passes the doubled-modulus test.
+
+Use \(b=w\) for the cube rows and \textbf{\(b=1\)} for \(B_1,W\).
+The improved total prefix counts in Sec. 3 give no separate
+improvement for exact lifts. The bounds for \(LEDD,LEDDD,LEEDD\)
+are now
+\[
+       CD_*^2 L_2(b),\qquad CD_*^3 L_3(b),\qquad
+                        C^\dagger D_*^3 L_2(w).
+\]
+For the one-vertex row omit the \(L_j\)\textquotesingle s. Formula (8) then
+gives exactly the second-marker price of Part B.
+
+\section*{D. Directional counts and the five groups}
+
+\subsection*{1. A fractional power on a cube section}
+
+Use the hypotheses and notation of the second pairing argument.
+Logs are binary. For \(j=2,\ldots,8\) let \(k=j+1\) and
+let \(B_j(U)\) count the ordinary \(k\)-cubes in an offset
+alphabet \(U\), repeated vertices allowed. Write
+\[
+ F_j(d)=B_{j-1,2}(U\cap(U+d)),\qquad \sum_d F_j(d)=B_j(U).
+\]
+In other words, \(F_j(d)\) counts the cubes with one prescribed
+direction. For any nonnegative function \(g\) of finite
+support define
+\[
+           \mathcal E(g)=\sum_h \left(\sum_d g(d)g(d-h)\right)^2 .
+\]
+This is the weighted parallelogram count. We use
+\(T_j(U)=\mathcal E(F_j^{t_j})\) with the following fixed
+powers. They are numerical choices, with no optimality claim.
+
+{\def\LTcaptype{none} % do not increment counter
+\small
+\begin{longtable}[]{@{}lrrrrrrr@{}}
+\toprule\noalign{}
+Dimension \(k\) & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(16t_j\) & 13 & 12 & 11 & 10 & 10 & 10 & 9 \\
+\end{longtable}\normalsize
+}
+
+Let \(b\) be the price vector before the last insertion in
+Part B, Sec. 1
+and \(c\) the vector after it, so \(c_j=b_{j-1}/2\) for
+\(j\ge2\). Put \(s_j=t_j+1/4,\ z_j=1/s_j\). In the
+price of Part C make
+the two changes
+\[
+ \begin{split}
+ c_0 &\longmapsto c_* = c_0+\sum_{j=2}^8 c_j(1-z_j),\\
+ c_j\log B_j &\longmapsto
+     \frac{c_j z_j}{4}\big(\log B_j+\log T_j\big)
+                   \quad(2\le j\le8).                         \end{split}\tag{1}
+\]
+The three-pair and 24-vertex terms keep their previous
+coefficients. The combined coefficient \(c_*\) is positive.
+Only this combined coefficient is used to price the alphabet,
+since some of the changes to \(c_0\) have negative sign.
+
+\textbf{Why (1) works.} Use
+\(\tau=b_0/3+\sum_{j=2}^8 b_{j-1}z_j=1-2c_*\) in the final
+insertion. This lies strictly between zero and one. Pair the
+paths with common future observations as in Part C.
+For \(D\) the resulting list of differences, let \(d_B\)
+be its offset on a past block \(B\). For each row \(j\),
+allocate \(b_{j-1}z_j/\tau\) of the entropy of \(D\).
+We claim
+\[
+ \mathcal H(D)+\frac{\tau}{L_0}\sum_B s_j\mathbb E\log F_j(d_B)
+ \le\frac{\tau}{4L_0}\sum_B\big(\log B_j(U_B)+\log T_j(U_B)\big)
+      +O((\eta+1/L_0)N)+o(N),                                 \tag{2}
+\]
+where the sections on the left are taken in \(U_B\).
+
+Use the three-interval observation
+exactly as in the earlier second pairing, replacing the
+secondary window length \(2\tau N/3\) by \(\tau N/2\),
+and the third length by \((\tau/2+\eta)N\), rounded up.
+The future window still has length \((1-\tau+\eta)N\),
+and the list \(D\) given the second difference is read
+on \((\tau+\eta)N\) dates. Thus the local bound for
+\(2\mathcal H(D)\), in units of \(\tau/L_0\) and averaged
+over secondary placements, is
+\[
+     \tfrac12\mathcal H(d)+\tfrac12\mathcal H(e)+\mathcal H(d\mid e),
+          \qquad e=d-d'.
+\]
+Add \(2s_j\mathbb E\log F_j(d)\). With the first term use
+half a copy of the log, paying \(\tfrac12\log B_j\).
+The remaining \(2t_j\) copies split equally over the
+identically distributed \(d,d'\). With the conditional
+entropy they cost at most
+\(\mathbb E\log\sum_d F_j(d)^{t_j}F_j(d-e)^{t_j}\).
+With the entropy of \(e\) this costs at most
+\(\tfrac12\log T_j\). Divide by two to prove (2).
+Rows may use different conditional copies of \(D\).
+Their left sides involve only its common marginal law.
+The remaining \(b_0/(3\tau)\) share uses the 24-vertex
+argument unchanged. The final division by two in the
+original path pairing proves (1).
+
+\subsection*{2. Passing through binary cuts}
+
+The complication is \(0<t_j<1\). Raising an average to
+this power in general gives \textbf{more} than the average of
+the powers. We retain the number of different integral
+representatives of each modular difference.
+
+Let \(U\subset aX+mY\), with integer \(a\) coprime to \(m\),
+finite integer alphabets and \(X\) injective modulo \(m\).
+Let \(F_X\) be the directional count in \(\mathbb Z/m\)
+and \(F_Y,F_U\) the integer counts. Suppress \(j\) and write
+\(t=t_j\). Define
+\[
+ L_X(u)=\#\{x-x':x,x'\in X,\ x-x'\equiv u\bmod m\},
+ \qquad G_X(u)=F_X(u)^t L_X(u)^{1-t}.
+\]
+The set here counts \textbf{different differences}, with no
+multiplicities. Then
+\[
+           \mathcal E(F_U^t)\le
+              \mathcal E_{\mathbb Z/m}(G_X)\,\mathcal E(F_Y^t).   \tag{3}
+\]
+
+Write \(d=au+mv\) with \(0\le u<m\). A cube in \(U\) of
+direction \(d\) reduces to a lower cube in \(X\) of direction
+\(u\). For each such lower cube, an edge parallel to that
+direction has actual difference \(u+mh\). Its upper edge
+must have difference \(v-ah\). Once the lower cube is fixed,
+the upper starting vertices form a translated \((k-1)\)-cube.
+Indeed lift its lower starting face to an integer cube and
+divide the discrepancies by \(m\), as in
+the face argument.
+The remaining upper endpoints are forced by \(d\).
+The mixed cube inequality therefore bounds the upper count
+by the geometric mean of the values \(F_Y(v-ah)\) over the
+parallel edges. Replace it by the arithmetic mean. Averaging
+over lower cubes gives a probability vector \(\pi_u(h)\),
+independent of \(v\), supported on at most \(L_X(u)\) integers,
+such that
+\[
+       F_U(au+mv)\le F_X(u)\sum_h\pi_u(h)F_Y(v-ah).
+\]
+Zero sections may be ignored. Subadditivity of the power
+\(t\) and \(\sum_h\pi_u(h)^t\le L_X(u)^{1-t}\) give another
+probability vector \(\nu_u\) with
+\[
+       F_U(au+mv)^t \le G_X(u)\sum_h\nu_u(h)F_Y(v-ah)^t.
+\]
+Expand the four factors of the parallelogram count. The
+four lower residues must form a parallelogram. For each
+fixed lower choice and each choice of shifts, the upper
+variables obey a translated parallelogram equation. The
+mixed inequality bounds their sum by \(\mathcal E(F_Y^t)\).
+The weights of the shift choices sum to one. This proves (3).
+
+For a union of at most \(R\) translates of \(U\), one must
+also charge for the choice of translations before applying
+(3). With \(v_j=2^k\), assign the translations to the
+vertices, bound by the mixed inequality on the starting face
+and average over the parallel edges as above. Summing over
+the \(R^{v_j}\) assignments bounds the new directional count
+at \(d\) by
+\[
+ R^{v_j}\frac1{R^2}\sum_{\alpha,\beta}F_U(d+\alpha-\beta).
+\]
+After taking the power \(t\), the same argument with at most
+\(R^2\) shifts gives a charge of
+\(R^{4t v_j+8(1-t)}\) in \(T_j\). Consequently the total
+logarithmic translation coefficient in (1) becomes
+\[
+    \Omega_*=\frac{43}{12}+
+       \sum_{j=2}^8 c_j\big(1-z_j+2z_j(1-t_j)\big).             \tag{4}
+\]
+
+\subsection*{3. Five groups and the lift representatives}
+
+Keep the notation for words from
+Part B, Secs. 3--4 and
+write \(T=3^{12}\), \(n=2^{19}\), \(m_L=256\) for the numerical
+constants. Write
+\[
+  \gamma=\log_2 3,\quad a=8-5\gamma,\quad d=12\gamma-19,\quad
+  e=\log_2(128F/729).
+\]
+Here \(3d<a<4d\). Extend the calendar to
+\(0\le e<a-2d\). The leading cut \(x=2a+r\), \(0\le r<d\),
+still gives \(L\) since \(d+e<a\).
+The successive twelve-date words start at
+\(a+r,a+r+d,\dots\) until reaching \(2a\). Hence there
+are three such words for \(r\ge a-3d\) and four otherwise.
+The first is \(E\). Ignoring endpoints, the second is \(E\)
+if \(r<e\), the third if \(r<e-d\), and the fourth never is.
+A third \(E\) requires \(r<a-3d\).
+At \(e=d\) the exact ratio \(F\) equals \(3^{18}/2^{26}\).
+
+Set \(X=(e-a+3d)_+-(e-d)_+\),
+\(Z=(e-d)_+\) and \(Y=\min(e,a-3d)-Z\), where \(x_+=\max(x,0)\).
+The frequencies are per date, by length of the corresponding
+rotation intervals. They account for all dates after weighting
+by group lengths.
+
+{\def\LTcaptype{none} % do not increment counter
+\small
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Word & Dates & Frequency & Bound on \(T_j\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(LEDD\) & 41 & \(4d-a-X\) & \(AB^3\) \\
+\(LEDDD\) & 53 & \(a-3d-Y-Z\) & \(AB^4\) \\
+\(LEEDD\) & 53 & \(Y\) & \(ACB^3\) \\
+\(LEED\) & 41 & \(X\) & \(ACB^2\) \\
+\(LEEED\) & 53 & \(Z\) & \(AC^2 B^2\) \\
+\end{longtable}\normalsize
+}
+
+Here \(A,B,C\) are the right-hand factors
+\(\mathcal E_{\mathbb Z/m}(G_X)\) of (3) for the following
+three integer alphabets at their indicated moduli. In the
+table \(V=Z_L/2\) is the original five-date offset, \(c\)
+marks the next raised start, \(Y_0\in H_0\) is the twelve-date
+letter, and \(s\) marks the following raised start. A marker
+is permitted only when the last height of the preceding word
+is 1.
+
+{\def\LTcaptype{none} % do not increment counter
+\small
+\begin{longtable}[]{@{}llrr@{}}
+\toprule\noalign{}
+Factor & Representatives & Modulus & Size \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(A\) & \(3V-128c\) & 256 & 41 \\
+\(B\) & \(Y_0\) & \(n\) & 4141 \\
+\(C\) & \(3Y_0-(n/2)s\) & \(n\) & 5657 \\
+\end{longtable}\normalsize
+}
+
+The recentering matters for the lift counts, which depend
+on the integer representatives. To check it, write \(H_c\)
+for a letter of the original twelve-date alphabet with marker
+\(c\). We have
+\[
+                   H_c+(2T/3)c\in H_0 .
+\]
+For \(c=1\) change the first height from 2 to 1. This remains
+legal since the first exponent is 2 and the next height is
+at most 2. It preserves the last height. The raw offset increases
+by \(T/3\), and undoing the subtracted \(T\) before halving adds
+another \(T/2\) to the normalized change. Accordingly
+\[
+ T(V+128c)+256H_c
+        =(T/3)(3V-128c)+256(H_c+2Tc/3).
+\]
+Apply the same identity with \(V,256,128,c\) replaced by the
+recentered twelve-date letter, \(n,n/2,s\). It may be used
+again at the next cut. Forgetting the restriction on the
+recentered letter gives a product upper bound. These three
+alphabets are injective modulo their moduli, checked directly
+by enumeration. All remaining leading factors are odd and
+the later summands are divisible by the corresponding modulus.
+Common scalings and fixed translations preserve the integer
+count. Thus (3) applies successively, including across fixed
+fragments, proving the last column. At the final cut take
+the remaining alphabet to be a singleton.
+
+\subsection*{4. The other counts in the five groups}
+
+For the unmodified counts \(|U|,B_1,W\) and for the
+\(\log B_j\) part of each higher row use the original
+alphabets and carries of
+Part C, Secs. 3--5.
+The first three groups keep their prices. Here are the details
+for the two additional groups.
+
+Let \(D_0,D_1\) denote the row counts on \(H_0,H_1\), and
+\(D_0^+,D_1^+\) their extended counts. Let \(P,P^+\) denote
+the two prefix bounds, and \(v\) the number of vertices. Write
+\[
+  \mathcal M(P,P^+;D_0,D_1)=
+  ((1-u)P^{1/v}+u(P^+)^{1/v})^v,\qquad
+                   u=(D_1/D_0)^{1/v}
+\]
+as in (8) of Part C. Use \(L_1(w)\) there for
+one final \(D\) following an \(E\), with value 1 for the
+one-vertex count. Then \(LEED\) costs at most
+\[
+       \mathcal M(P,P^+;D_0,D_1)\, D_0^2 L_1(w).
+\]
+For \(LEEED\) first set
+\[
+     R_i=\mathcal M(D_i,D_i^+;D_0,D_1),\qquad i=0,1.
+\]
+The cost is at most
+\[
+       \mathcal M(P,P^+;R_0,R_1)\, R_0 D_0^2 L_1(w).
+\]
+Indeed, starting from the last \(E\) and reading backwards,
+each preceding marker is determined by the extended lower
+letter. Given the earlier markers, the mixed inequality at
+the middle \(E\) bounds the weighted count by the geometric
+mean of the appropriate \(R_i\)\textquotesingle s. The preceding mixed
+inequality now sees precisely the ratio \(R_1/R_0\).
+The transfer for the last \(D\) is valid uniformly in these
+choices since the last \(E\) still uses one of \(H_0,H_1\).
+Every incoming carry to the last \(D\) is covered by the
+earlier range calculation, which used only lengths and
+ranges of the unshifted words. Ratios in \(\mathcal M\)
+are taken between the chosen upper prices after rounding
+the two rows separately. The replay checks their order.
+
+\textbf{Long gaps between low dates.} For the bound on bad blocks in Part B we must also
+check the modified prices. For a bad block of length \(\ell\), let \(R\) here bound
+the number of possible integer offsets and also the number
+of differences in their containing interval. We can take
+\(\log R=\gamma\ell+O(\log(\ell+1))\).
+For \(k'=j+1\), \(F_j(d)\le R^{k'}\) by choosing an origin
+and \(k'-1\) neighbors. Thus \(B_j\le R^{k'+1}\) and
+\(T_j\le R^{3+4t_j k'}\), the three free variables of the
+parallelogram each costing at most \(R\). In the combined
+bound the change to the leading coefficient cancels, since
+\[
+     1-z_j+\frac{z_j}{4}(k'+1+3+4t_jk')=k'+1.
+\]
+Consequently the bad-block price remains at most \(\log R\).
+Indeed \(W\le B_1^4\) and a box with \(j\) directions and \(s\)
+origins has at most \(R^{j+s}\) choices. Starting with exponent one
+in Part B, each insertion leaves that exponent unchanged since the
+added direction costs one free variable, offset by the future
+coefficient. This reasoning also applies if row two is left unchanged.
+
+\section*{E. Long simultaneous transfers and proof of Theorem 1}
+
+\subsection*{1. The two simultaneous counts}
+In this part only, \(A,B,D\) denote individual dates. Write
+\(\gamma=\log_2 3\). A date with nominal phase \(\theta\) has normalized value
+\(x=2^\theta\in[1,2)\). The next value is \(3x/k\) where
+\(k=2\) if \(3x<4\), and \(k=4\) otherwise. Write \(c\)
+for the digit \(2^{2-\bar h}\) after clipping. The three
+letters are
+
+{\def\LTcaptype{none} % do not increment counter
+\small
+\begin{longtable}[]{@{}lrl@{}}
+\toprule\noalign{}
+Letter & Divisor \(k\) & Digits \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 2 & 1, 2, 4 \\
+B & 4 & 2, 4 \\
+D & 4 & 1, 2, 4 \\
+\end{longtable}\normalsize
+}
+
+For divisor four use B if \(4x>F\), D otherwise.
+We have \(16/3<F<6\), so A always has all digits and is
+always followed by B. Consecutive digits obey \(k c'\ge2c\).
+In a word of length \(n\), the integer offset is computed by
+starting \(Z=0,m=1\) and replacing
+\[
+                        (Z,m)\gets(3Z+mc,mk).
+\]
+We allow every starting digit at the beginning of a word.
+At its end use the whole list of \(Z\bmod m\), \textbf{retaining
+multiplicities}. This upper bound does not require the
+reduction to be injective.
+
+The two counts improved here are \(B_1\) and \(B_2\) in
+Part B.
+For \(V=6\) they count three ordered pairs with the same
+displacement. For \(V=8\) they count three-dimensional
+additive cubes. Denote by \(\partial\) the following integer
+linear map on the \(V\) slots, numbered from zero. For six
+slots use
+\[
+ (z_2-z_3-z_0+z_1,\ z_4-z_5-z_0+z_1).
+\]
+For eight, number vertices by three-bit strings and take
+\[
+ \begin{split}
+ u&=z_3-z_1-z_2+z_0,\qquad v=z_5-z_1-z_4+z_0,\\
+ w&=z_6-z_2-z_4+z_0,\qquad s=z_7-z_1-z_2-z_4+2z_0 .
+ \end{split}
+\]
+In each case \(\partial z=0\) gives precisely the stated
+pattern. Each map is onto over every cyclic group, by using
+the remaining vertices after the free ones have been fixed.
+
+\textbf{Why a modular count suffices.} Split a long block into
+whole words. Reveal the digits one word at a time in forward
+order. After fixing earlier choices, reduce the remaining
+integer equations at the modulus of the new word, dividing
+out earlier binary factors. Later words contribute zero
+modulo this modulus. The common remaining power of three
+is a unit there. The result is a fixed translate of the
+equations \(\partial Z=0\). Since the map is onto, transfer
+the translation to the individual vertex lists. The
+mixed box inequality
+bounds this count by the unshifted one, also with
+nonnegative multiplicities. Dropping transitions between
+words only enlarges the count. Repeating gives a product
+upper bound on the long integer count.
+
+\subsection*{2. Transfer through one date}
+
+The state is an integer vector \(h\) and a mask \(M\) of
+the vertices with previous digit four. Write \(C\) for the
+vector of current digits. At each vertex a set mask bit
+removes the \textbf{smallest} current digit, except at B after
+a divisor-four date, where no digit is removed. An unset
+bit never removes a digit. In fact at a preceding A the
+new letter is B and a previous four forces four. After a
+divisor-four date it only forces at least two, already true
+at B. In particular removing two from the second B of BB
+would be invalid.
+
+Start with zero vector and empty mask. Propagate by
+\[
+          k h'=3h+\partial C,\qquad M'=\{i:C_i=4\}.                \tag{1}
+\]
+Only integral updates are permitted. Because \(k=2,4\),
+this amounts to \(\partial C\equiv h\bmod k\).
+Every integral terminal state is accepted. For a suffix
+of length \(n\) and modulus \(m\), this counts exactly
+the solutions of
+\[
+                       3^n h+\partial Z=0\bmod m                  \tag{2}
+\]
+with its incoming restrictions. Indeed after the first
+digit write \(Z=3^{n-1} C+k Z'\). Reduction modulo \(k\)
+first forces (1). After division by \(k\), (2) is precisely
+the suffix condition with \(h'\). The empty word has modulus
+one and contributes one. Thus this transfer enforces every
+face equation simultaneously.
+
+\subsection*{An upper bound when a carry leaves the table}
+
+Let \(P(h,M)\) be the number of completions of the remaining
+suffix. With \(a=P(0,\varnothing)\), \(b=P(0,\mathrm{all})\),
+the mixed box inequality gives
+\[
+           P(h,M)\ \le\ a^{1-|M|/V} b^{|M|/V}.                    \tag{3}
+\]
+Use (2) and surjectivity to translate the vertex lists.
+There are only two lists, according to the incoming bit.
+The two homogeneous counts in the mixed inequality are
+exactly \(a,b\). Each has multiplicities. The same estimate
+holds with any upper bounds on these two numbers.
+
+For six vertices retain both coordinates in \([-r,r]\).
+For eight retain the states in which all six faces
+\[
+                   u,v,w,\quad s-v-w,s-u-w,s-u-v
+\]
+are in that interval. Hence \(|s|\le3r\).
+Work backwards from the empty suffix. For a retained state
+sum the next bounds over all admissible \(C\) in (1). For a
+state outside the region use (3) at that suffix. The two
+zero-carry counts needed for this are themselves retained.
+The implementation takes the smaller of the direct and
+mixed bounds on retained states as well. This is a backwards
+induction on a finite suffix. No decay assumption about the
+discarded states is used.
+
+\subsection*{Exact normalization}
+
+The integer transfer uses
+\(S=2^{25}\) as denominator. Before a step, each stored value
+\(p\) represents the bound \(Wp/S\) with \(0\le p\le S\)
+and a common factor \(W\). Start at \(W=1,p=S\).
+Sum the \(p\)\textquotesingle s over the possible next states. Write \(g\)
+for the sum at each entry, \(g_0\) for the empty-mask zero
+entry, \(g_1\) for its full-mask counterpart. Normalize by
+\(W'=Wg_0/S\), rounding the direct entries up to
+\(\lceil Sg/g_0\rceil\). Positivity of \(g_0\) is checked.
+For (3) take an upper grid approximation to
+\((g_1/g_0)^{1/V}\). The search tests the \(V\)-th power by
+rounding \textbf{down} after each multiplication, so a passing
+value is an upper bound. Multiply by that root once per mask
+bit with upward rounding. The resulting caps are at most \(S\).
+The empty-mask zero entry stays \(S\), so its final upper
+bound is the product of the recorded \(g_0/S\).
+
+The number of possible digit tuples in each residue list
+is checked to be at most 729. Every sum is therefore at
+most \(729S\). Even the numerator with upward rounding
+is below \(729S^2+729S<2^{64}\). All subsequent products
+of factors and bounds for logarithms use integer or rational
+arithmetic in Python.
+
+At eight vertices the 48 permutations of axes and flips of
+bits act on the masks and the discrepancy classes. For an
+integer vector of vertex values, subtract its affine cube
+agreeing at \(0,1,2,4\). The remainder is
+\((0,0,0,u,0,v,w,s)\). Affine cubes are preserved by all
+48 operations, so transforming this representative and
+recomputing \(\partial\) gives a well-defined action.
+It preserves the region since it permutes the six faces
+up to signs. The graph records the \textbf{inverse} slot
+permutation to express each mask at the chosen representative.
+The comparison run disables these identifications.
+
+\subsection*{3. Two long words and their grouping}
+
+Use the following induced rotation.
+In multiplicative coordinates put
+\[
+           A_0=3^{665}/2^{1054},\qquad B_0=2^{485}/3^{306}.
+\]
+The two intervals \([1,B_0)\), \([B_0,A_0B_0)\) give first
+returns after 665 or 306 dates respectively. Their images
+are obtained by multiplication by \(A_0\) or \(1/B_0\).
+The integer check of the powers of three covers the
+circle and verifies the common divisor pattern on each
+interval up to the return. Explicitly, propagate the two endpoints by the divisor at the
+left endpoint. The images stay in \([1,2)\) with the right endpoint
+allowed to equal 2. Each intermediate left endpoint after the start
+is at least \(A_0 B_0\), and the final endpoints have the specified
+values. Coverage follows also by disjointness of the first-return
+towers and their total logarithmic length one.
+For the digit cap use its left
+endpoint and \(F=5.82\). At each date this permits a superset
+of the digits at any other point of that interval, for all
+eight rows in the table. Throughout each interval the
+divisors agree, so the normalized value is increasing as a
+function of the initial value at every such date.
+
+Write \(\alpha=\log_2 A_0,\ \beta_0=\log_2 B_0\).
+The integer comparisons \(A_0^{23}<B_0<A_0^{24}\) give
+\(23\alpha<\beta_0<24\alpha\). After a short word the
+log coordinate lies in \([0,\alpha)\). Adding \(\alpha\)
+until reaching \(\beta_0\) gives \textbf{23 or 24} long words.
+Use \(8+8+7\) or \(8+8+8\) in each such run. Allow different
+blocks to be cut at different places when bounding \(B_1,B_2\)
+and the other rows. At the ends of a block drop bounded
+pieces for each calculation. A suffix of seven long words
+has exactly the same bound as the last seven of the run of
+eight, since the first letter is A.
+
+Here are ceilings for the base-three log cost divided by
+the number of dates. They come from the \href{../scripts/carry_transfer.txt}{six integer
+entries} on scale \(10^{10}\).
+
+{\def\LTcaptype{none} % do not increment counter
+\small
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+Count & Radius & 7 long & 8 long & 1 short \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(B_1\) & 24 & 2.0276411480 & 2.0276025903 & 2.0326834957 \\
+\(B_2\) & 16 & 1.7539582549 & 1.7539116361 & 1.7598030007 \\
+\end{longtable}\normalsize
+}
+
+Denote the larger of the two long costs by \(l_i\), and the
+short cost by \(s_i\), for \(i=1,2\). The total per-date
+upper contribution of row \(i\) before its coefficient is
+\[
+                   665\beta_0 l_i +306\alpha s_i.                  \tag{4}
+\]
+Indeed the frequencies of the two initial intervals per
+date are their log lengths by irrational rotation, and
+\(665\beta_0+306\alpha=1\). All calendar cuts here are
+fixed independently of the size parameter \(M\). As in
+the clipping step,
+the \(o(N)\) ambiguous dates and all bounded groups meeting
+them can be fixed at \(o(N)\) bit cost in a window of length
+\(LN\), with \(L\) fixed and \(N=\lceil\log_3 M\rceil\).
+So can the bounded fragments at \(O(N/\lceil\sqrt N\rceil)\)
+block ends. Fixed choices can be charged as translations.
+For counting frequencies it is harmless to include the
+nonnegative nominal costs on omitted pieces or bad blocks.
+
+\subsection*{4. Substitution in the entropy estimate}
+
+Take the coefficients \(c_i\) of Part B, Sec. 1
+after seven insertions using two origins and one using three.
+Make the replacement of Part C, (1)
+for \(\log B_1\), giving coefficients \(c_1/3\) for the
+three pairs and \(c_1/6\) for the 24-vertex count \(W\).
+Apply Part D, (1)
+only for rows \(3\le j\le8\). For \(j=2\) retain the original
+coefficient \(c_2\) on \(\log B_2\). Explicitly the last
+insertion allocates \(b_1/\tau\) of the difference entropy
+to that row and uses the first reading of the difference
+list, with
+\(\sum_d B_{1,2}(U\cap(U+d))=B_2(U)\).
+Here \(b\) is the previous price vector and
+\(\tau=b_0/3+b_1+\sum_{j=3}^8 b_{j-1}z_j\).
+This gives alphabet coefficient \(76409/212992=(1-\tau)/2\)
+and translation charge \(\Omega=4610495/1277952\).
+The bad-block price remains at most the log of its full
+range by the same coefficient identities.
+
+Use (4) for the two counts with coefficients \(c_1/3,c_2\).
+For the rest use the five groups and prices from
+Part D, Secs. 3--4.
+Set \(a=8-5\gamma,\ d=12\gamma-19,\ e=\log_2(128F/729)\).
+In our range \(d<e<a-2d\), so only three groups have
+nonzero frequency. The remaining costs are in \textbf{bits per
+group}, after coefficients.
+
+{\def\LTcaptype{none} % do not increment counter
+\small
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Group & Frequency per date & Remaining cost below \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(LEEDD\) & \(a-2d-e\) & 32.5167626890 \\
+\(LEED\) & \(4d-a\) & 25.2681924707 \\
+\(LEEED\) & \(e-d\) & 32.7936152183 \\
+\end{longtable}\normalsize
+}
+
+Let \(p\) be the sum of the three frequency times cost
+products divided by \(\gamma\), plus the two weighted
+terms from (4). With \(\lambda\) equal to the proposed
+fraction, set \(\lambda'=\lambda+10^{-9}\) and
+\(z=\lambda'/(0.585+\lambda')\).
+If the conclusion fails along unbounded \(M\), the same
+excursion and window argument
+gives
+\[
+ \frac{\log k}{\log M}
+ \le p+\frac{\Omega}{\gamma}
+  \left((\gamma-1)\log_2\frac1{1-z}
+                     +\lambda'\log_2\frac1z\right)
+           +\frac{10^{-7}}\gamma+o(1).
+\]
+The coefficient of the omitted bad fraction is negative.
+The rational replay checks this
+sign and the table in Theorem 1 for the constant part of the bound.
+The first five are below \(0.49999\) and the last three are below \(0.4999995\), a contradiction.
+
+\textbf{Verification.} To make the last inequality explicit, divide the path bound by
+\(\log_2 M\sim \gamma N\), taking the tolerance in Part C to be
+\(10^{-7}\). Bad blocks add at most \(\beta\) after division. Their
+removal from the excursion allowance subtracts
+\(\beta\Omega\log_2(1/z)/\gamma\), which more than pays for them.
+The path thinning changes the left side by \(o(1)\). Constants in
+the separation argument may depend on the fixed window length,
+chosen before sending \(M\) to infinity.
+
+The two calendars are coupled through the same
+\(F\). Direct rational comparison at every date on both long return
+intervals shows that changing \(5.82\) to \(5.8207\) leaves the two
+upper words identical. Only the short-group frequencies and excursion
+penalty need to be evaluated anew. The script checks this equality
+before computing the three extra rows. For example at \(5.8207\)
+the base contribution is below \(0.4999964145\), increasing to
+less than \(0.4999993675\) after the penalty and tolerance.
+We use the same \(10^{-7}\) entropy tolerance throughout Part E.
+
+The supplement provides exact arithmetic replays for the tables.
+For a cube choose an origin and its first direction, then recurse
+on the intersection of the set with its translate. This also gives
+each one-direction section. On the 41-letter alphabet track the
+tag count with multiplicity in this recursion. For the larger
+alphabets the code groups equal sections, checking integer widths.
+Correlations use carry-free decimal multiplication with precision
+chosen to retain the whole product. In Part C group the 256 lower
+residues by identical lists of shifts and multiplicities after
+removing a common factor. This leaves 77 nonempty types in each
+of the two prefix tests. Roots used in upper bounds are rounded
+outward by integer power comparison. In the fractional calculation
+the test for a numerator \(u\) over 256 raises the desired inequality
+to the sixteenth power. Logarithms are enclosed by a rational
+series after extracting powers of two. All final inequalities are
+strict rational comparisons.
+
+The Lean supplement proves the mask and suffix rules, face identities,
+rounding inequalities, run lengths, frequency identity, arithmetic
+width and the last exponent and ordinary-peak comparisons. The
+enumerations and the analytic argument remain outside Lean.
+
+\section*{References}
+\begin{enumerate}
+\item G. Freund. \href{https://github.com/GettysburgResearch/collatz/blob/88472494c5b017a54eb5ae72f1de1162deead7ed/research/gln-collatz-20261229/intersections/Calendar.md}{Calendar} and \href{https://github.com/GettysburgResearch/collatz/blob/bd700a4590ac5459c702c9c3e4fbab1235836bed/research/escape-dec29/Boxes.md}{Boxes}, research notes (2026).
+\item orbit\_ledger. \href{https://rstation.ai/problems/collatz/papers/515/v1}{Positive occupation above seventeen times the minimum in large Collatz cycles}. rStation 515, v1 (2026), Lemma 3 and Appendix A.
+\item Y. Bilu. \href{https://arxiv.org/abs/0907.2098}{The many faces of the Subspace Theorem}. S\'eminaire Bourbaki, Expos\'e 967, Theorem 2.3.
+\item OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}{Arithmetic tensor geometry, periods and transcendence}, curve-period field and theorem \texttt{irrationality\_exponent} (2026).
+\end{enumerate}
+
+\section*{Research support}
+We welcome support from AI research laboratories for model access and computing time to extend these arguments and their formal verification.
+\end{document}
